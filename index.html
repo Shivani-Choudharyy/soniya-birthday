@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 25th Birthday, Soniya Sharma! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f0c14;
+        --bg-card: #1a1423;
+        --accent: #f4b6c2;
+        --gold: #f3c978;
+        --text: #f7f1f5;
+        --muted: #c9bac6;
+        --book-bg: #fffaf3;
+        --book-text: #2e232a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #241933 0%,
+          var(--bg) 55%,
+          #08060b 100%
+        );
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Confetti Canvas */
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border: 1px solid rgba(243, 201, 120, 0.4);
+        border-radius: 999px;
+        color: var(--gold);
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        background: rgba(243, 201, 120, 0.08);
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.6rem, 6vw, 4.8rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
+        background: linear-gradient(
+          135deg,
+          #fff 20%,
+          var(--accent) 60%,
+          var(--gold) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p.subtitle {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 600px;
+        margin-bottom: 30px;
+      }
+
+      .hero-photo-wrap {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        padding: 6px;
+        background: linear-gradient(
+          135deg,
+          var(--gold),
+          var(--accent),
+          #9d65c9
+        );
+        box-shadow: 0 20px 60px rgba(244, 182, 194, 0.25);
+        margin-bottom: 30px;
+      }
+
+      .hero-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .cta-group {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--gold));
+        color: #1a1019;
+        box-shadow: 0 10px 30px rgba(244, 182, 194, 0.3);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Sections */
+      section {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 80px 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .section-title h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+
+      .section-title p {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      /* Wishes Card */
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 32px;
+        align-items: center;
+        background: linear-gradient(
+          145deg,
+          rgba(35, 25, 48, 0.9),
+          rgba(20, 14, 28, 0.95)
+        );
+        border: 1px solid rgba(244, 182, 194, 0.2);
+        border-radius: 28px;
+        padding: 36px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .wishes-img {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid rgba(243, 201, 120, 0.3);
+      }
+
+      .wishes-img img {
+        width: 100%;
+        height: 100%;
+        max-height: 420px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .wishes-text h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.9rem;
+        margin-bottom: 16px;
+        color: var(--accent);
+      }
+
+      .wishes-text p {
+        color: #e9dde6;
+        margin-bottom: 14px;
+        font-size: 1.02rem;
+      }
+
+      .signature {
+        margin-top: 22px;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.3rem;
+        color: var(--gold);
+      }
+
+      /* 3D Memory Book */
+      .book-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .book-container {
+        width: 100%;
+        max-width: 780px;
+        height: 480px;
+        perspective: 2000px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .book {
+        width: 360px;
+        height: 450px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.6s ease;
+      }
+
+      .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+        cursor: pointer;
+      }
+
+      .page .front,
+      .page .back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 6px 18px 18px 6px;
+        padding: 20px;
+        background: var(--book-bg);
+        color: var(--book-text);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: 6px solid #e6d6c3;
+      }
+
+      .page .back {
+        transform: rotateY(180deg);
+        border-radius: 18px 6px 6px 18px;
+        border-left: none;
+        border-right: 6px solid #e6d6c3;
+      }
+
+      .page.flipped {
+        transform: rotateY(-180deg);
+      }
+
+      .cover-front {
+        background: linear-gradient(145deg, #2d1b36, #4b2343) !important;
+        color: var(--gold) !important;
+        text-align: center;
+        justify-content: center !important;
+        align-items: center;
+        border: 2px solid var(--gold);
+      }
+
+      .cover-front h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.1rem;
+        margin-bottom: 10px;
+      }
+
+      .book-photo {
+        width: 100%;
+        height: 310px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .book-caption {
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1rem;
+        color: #5b4351;
+        margin-top: 10px;
+      }
+
+      .page-num {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #9e8896;
+      }
+
+      .book-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* Masonry Gallery */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--bg-card);
+        aspect-ratio: 3 / 4;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 36px rgba(244, 182, 194, 0.18);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 5, 12, 0.92);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 88vh;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 24px;
+        right: 30px;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 20px 60px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      @media (max-width: 820px) {
+        .wishes-grid {
+          grid-template-columns: 1fr;
+        }
+        .book {
+          width: 300px;
+          height: 400px;
+        }
+        .book-photo {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <span class="badge">8 January 2027 • Turning 25</span>
+      <div class="hero-photo-wrap">
+        <img src="resources/SoniyaSharma.jpg" alt="Soniya Sharma" />
+      </div>
+      <h1>Happy 25th Birthday,<br />Soniya Sharma</h1>
+      <p class="subtitle">
+        Celebrating 25 years of your smile, laughter, and unforgettable memories
+        together. Here's to another bright chapter!
+      </p>
+      <div class="cta-group">
+        <a href="#memory-book" class="btn btn-primary">Open Memory Book 📖</a>
+        <a href="#gallery" class="btn btn-outline">View All Photos</a>
+        <button class="btn btn-outline" id="confetti-btn">Celebrate 🎉</button>
+      </div>
+    </header>
+
+    <!-- Birthday Wish Section -->
+    <section id="wishes">
+      <div class="section-title">
+        <h2>A Note From Shivani</h2>
+        <p>Made with love for your silver jubilee birthday</p>
+      </div>
+      <div class="wishes-grid">
+        <div class="wishes-img">
+          <img src="resources/shivani.jpg" alt="Soniya and Shivani" />
+        </div>
+        <div class="wishes-text">
+          <h3>Dear Soniya,</h3>
+          <p>
+            Happy 25th Birthday to my favorite person! From random late-night
+            talks to endless cafe dates and crazy laughs, every single memory
+            with you is priceless.
+          </p>
+          <p>
+            2002 gave the world someone truly special, and today I just want to
+            remind you how deeply appreciated and loved you are. May this 25th
+            year bring you success, peace, good health, and everything your
+            heart wishes for.
+          </p>
+          <p>
+            Keep smiling, keep shining, and never stop being the amazing soul
+            that you are!
+          </p>
+          <div class="signature">— Forever grateful, Shivani Choudhary ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Flip Book Section -->
+    <section id="memory-book">
+      <div class="section-title">
+        <h2>Our Memory Book</h2>
+        <p>
+          Click "Next Page" or tap the book to flip through our favorite moments
+        </p>
+      </div>
+      <div class="book-stage">
+        <div class="book-container">
+          <div class="book" id="book">
+            <!-- Pages injected by JS -->
+          </div>
+        </div>
+        <div class="book-controls">
+          <button class="btn btn-outline" id="prev-page">
+            ← Previous Page
+          </button>
+          <span
+            id="page-indicator"
+            style="color: var(--gold); font-size: 0.95rem"
+            >Cover</span
+          >
+          <button class="btn btn-primary" id="next-page">Next Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Photo Gallery -->
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Golden Memories Gallery</h2>
+        <p>All our special snapshots in one place — tap any photo to enlarge</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <footer>
+      Crafted specially for <strong>Soniya Sharma's 25th Birthday</strong> •
+      With love from <strong>Shivani Choudhary</strong>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <img id="lightbox-img" src="" alt="Full view memory" />
+    </div>
+
+    <script>
+      // Saari valid photos soniya.zip se (.trashed files excluded)
+      const allPhotos = [
+        "resources/SoniyaSharma.jpg",
+        "resources/shivani.jpg",
+        "resources/IMG_20250410_212333.jpg",
+        "resources/IMG_20260107_201337.jpg",
+        "resources/IMG_20260209_202224.jpg",
+        "resources/IMG_20260209_202429.jpg",
+        "resources/IMG_20260209_202707.jpg",
+        "resources/IMG_20260215_142149.jpg",
+        "resources/IMG_20260215_142948.jpg",
+        "resources/IMG_20260222_020154.jpg",
+        "resources/IMG_20260307_203456.jpg",
+        "resources/IMG_20260307_210131.jpg",
+        "resources/IMG_20260621_085110.jpg",
+        "resources/IMG_20260621_101118.jpg",
+        "resources/IMG_20260623_223139.jpg",
+        "resources/IMG_20260623_223624.jpg",
+        "resources/IMG_20260706_185815.jpg",
+        "resources/IMG_20261116_203231.jpg",
+        "resources/IMG_20261116_203458.jpg",
+        "resources/IMG_20261116_203519.jpg",
+        "resources/IMG_20261209_203510.jpg",
+        "resources/IMG_20261222_170740.jpg",
+        "resources/IMG_20261222_172628.jpg",
+        "resources/IMG-20240316-WA0061.jpg",
+        "resources/IMG-20240809-WA0003.jpg",
+        "resources/IMG-20250106-WA0016.jpg",
+        "resources/IMG-20250108-WA0105.jpg",
+        "resources/IMG-20250108-WA0134.jpg",
+        "resources/IMG-20250409-WA0041.jpg",
+        "resources/IMG-20250924-WA0038.jpg",
+        "resources/IMG-20260104-WA0105.jpg",
+        "resources/Snapchat-98936650.jpg",
+      ];
+
+      // Memory Book featured pages
+      const bookMemories = [
+        {
+          img: "resources/SoniyaSharma.jpg",
+          caption: "The Birthday Girl — Shining Bright at 25!",
+        },
+        { img: "resources/shivani.jpg", caption: "Best Friends Forever ❤️" },
+        {
+          img: "resources/IMG_20260107_201337.jpg",
+          caption: "Unforgettable Birthday Eve Vibes",
+        },
+        {
+          img: "resources/IMG_20260209_202224.jpg",
+          caption: "Good Food, Better Company",
+        },
+        {
+          img: "resources/IMG_20260215_142149.jpg",
+          caption: "Smiles That Never Fade",
+        },
+        {
+          img: "resources/IMG_20260307_203456.jpg",
+          caption: "Laughing Through Every Season",
+        },
+        {
+          img: "resources/IMG_20260621_085110.jpg",
+          caption: "Golden Hour Memories",
+        },
+        {
+          img: "resources/IMG_20261116_203231.jpg",
+          caption: "Here's To Many More Years Together!",
+        },
+      ];
+
+      // Build 3D Book
+      const book = document.getElementById("book");
+      const pageIndicator = document.getElementById("page-indicator");
+      let currentPage = 0;
+
+      // Cover leaf + Memory leaves (2 photos per leaf: front & back)
+      const leaves = [];
+
+      // Cover Leaf
+      const coverLeaf = document.createElement("div");
+      coverLeaf.className = "page";
+      coverLeaf.innerHTML = `
+      <div class="front cover-front">
+        <p style="letter-spacing:2px; font-size:0.8rem; margin-bottom:10px;">2024 – 2027</p>
+        <h3>Soniya's 25th<br/>Memory Book</h3>
+        <p style="color:#f4b6c2; margin-top:14px; font-size:0.9rem;">Curated by Shivani Choudhary</p>
+      </div>
+      <div class="back">
+        <img class="book-photo" src="${bookMemories[0].img}" alt="Memory" />
+        <div class="book-caption">${bookMemories[0].caption}</div>
+        <div class="page-num">Page 1</div>
+      </div>
+    `;
+      leaves.push(coverLeaf);
+
+      for (let i = 1; i < bookMemories.length; i += 2) {
+        const frontMem = bookMemories[i];
+        const backMem = bookMemories[i + 1];
+        const leaf = document.createElement("div");
+        leaf.className = "page";
+        leaf.innerHTML = `
+        <div class="front">
+          <img class="book-photo" src="${frontMem.img}" alt="Memory" />
+          <div class="book-caption">${frontMem.caption}</div>
+          <div class="page-num">Page ${i + 1}</div>
+        </div>
+        <div class="back">
+          ${
+            backMem
+              ? `<img class="book-photo" src="${backMem.img}" alt="Memory" />
+               <div class="book-caption">${backMem.caption}</div>
+               <div class="page-num">Page ${i + 2}</div>`
+              : `<div style="margin:auto; text-align:center;">
+                 <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; color:#4b2343;">Happy 25th!</h3>
+                 <p style="margin-top:10px; color:#5b4351;">May this chapter be your happiest one yet. ✨</p>
+               </div>`
+          }
+        </div>
+      `;
+        leaves.push(leaf);
+      }
+
+      leaves.forEach((leaf, idx) => {
+        leaf.style.zIndex = leaves.length - idx;
+        leaf.addEventListener("click", () => {
+          if (idx === currentPage) nextPage();
+          else if (idx === currentPage - 1) prevPage();
+        });
+        book.appendChild(leaf);
+      });
+
+      function updateBookUI() {
+        leaves.forEach((leaf, idx) => {
+          if (idx < currentPage) {
+            leaf.classList.add("flipped");
+            leaf.style.zIndex = idx + 1;
+          } else {
+            leaf.classList.remove("flipped");
+            leaf.style.zIndex = leaves.length - idx;
+          }
+        });
+        if (currentPage === 0) pageIndicator.textContent = "Cover";
+        else if (currentPage === leaves.length)
+          pageIndicator.textContent = "The End";
+        else
+          pageIndicator.textContent = `Leaf ${currentPage} of ${leaves.length}`;
+      }
+
+      function nextPage() {
+        if (currentPage < leaves.length) {
+          currentPage++;
+          updateBookUI();
+        }
+      }
+
+      function prevPage() {
+        if (currentPage > 0) {
+          currentPage--;
+          updateBookUI();
+        }
+      }
+
+      document.getElementById("next-page").addEventListener("click", nextPage);
+      document.getElementById("prev-page").addEventListener("click", prevPage);
+
+      // Populate Gallery
+      const galleryGrid = document.getElementById("gallery-grid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      allPhotos.forEach((src) => {
+        const card = document.createElement("div");
+        card.className = "gallery-item";
+        const img = document.createElement("img");
+        img.src = src;
+        img.loading = "lazy";
+        img.alt = "Soniya memory";
+        img.onerror = () => card.remove(); // Agar koi file missing ho to hide kar dega
+        card.appendChild(img);
+        card.addEventListener("click", () => {
+          lightboxImg.src = src;
+          lightbox.classList.add("active");
+        });
+        galleryGrid.appendChild(card);
+      });
+
+      document
+        .getElementById("lightbox-close")
+        .addEventListener("click", () => {
+          lightbox.classList.remove("active");
+        });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.classList.remove("active");
+      });
+
+      // Confetti Burst
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function launchConfetti() {
+        const colors = ["#f4b6c2", "#f3c978", "#ffffff", "#b892ff", "#ff8fab"];
+        for (let i = 0; i < 120; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 100,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 3,
+            vy: 2 + Math.random() * 4,
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 8,
+          });
+        }
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          if (p.y > canvas.height + 20) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animateConfetti);
+      }
+      animateConfetti();
+      launchConfetti();
+      document
+        .getElementById("confetti-btn")
+        .addEventListener("click", launchConfetti);
+    </script>
+  </body>
+</html>
